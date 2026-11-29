@@ -1,7 +1,6 @@
 """Measure whether structure appeared and persisted.
 
-Structure here: spatial variance that stays above noise and is stable
-across the last window. Not a stored fact. Not a lookup.
+Bar is high enough that a dying perturbation does not count.
 """
 from __future__ import annotations
 
@@ -19,8 +18,7 @@ def run(steps: int = 800, n: int = 64, seed: int = 0, f: float = 0.037, k: float
     tail = vars_[-50:]
     mean_var = float(np.mean(tail))
     drift = float(np.std(tail))
-    # uniform noise start is ~0; a pattern holds variance and low drift
-    appeared = mean_var > 0.002 and drift < mean_var * 0.5
+    appeared = mean_var > 0.01 and drift < mean_var * 0.25
     return {
         "seed": seed,
         "steps": steps,
